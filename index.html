@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="輕鬆算數">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#F7F1E5">
+  <title>輕鬆算數｜每日腦力小體操</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/images/item-apple.jpg">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+</head>
+<body data-text-size="normal">
+  <!-- 背景水彩柔和暈染層 -->
+  <div class="watercolor-backdrop" aria-hidden="true">
+    <div class="wash wash-1"></div>
+    <div class="wash wash-2"></div>
+    <div class="wash wash-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 頂部固定工具列 -->
+    <header class="top-bar" role="banner">
+      <div class="top-bar-left">
+        <button id="btn-home" class="tool-btn tool-btn-home hidden" type="button" aria-label="返回首頁">
+          <span class="tool-icon" aria-hidden="true">🏠</span>
+          <span class="tool-label">首頁</span>
+        </button>
+
+        <div id="brand-badge" class="brand-badge">
+          <img src="./assets/images/item-apple.jpg" alt="" class="brand-thumb" aria-hidden="true">
+          <span class="brand-title">輕鬆算數</span>
+        </div>
+
+        <div id="game-progress-wrap" class="progress-wrap hidden" aria-live="polite">
+          <span id="difficulty-pill" class="difficulty-pill">輕鬆熱身</span>
+          <span id="progress-text" class="progress-text">第 1 / 10 題</span>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-bar-right" role="toolbar" aria-label="畫面與聲音設定">
+        <button id="btn-text-size" class="tool-btn" type="button" aria-pressed="false">
+          <span class="tool-icon" aria-hidden="true">字</span>
+          <span class="tool-label" id="label-text-size">特大字</span>
+        </button>
+
+        <button id="btn-sound" class="tool-btn is-active" type="button" aria-pressed="true">
+          <span class="tool-icon" id="icon-sound" aria-hidden="true">🔔</span>
+          <span class="tool-label" id="label-sound">音效 開</span>
+        </button>
+
+        <button id="btn-voice" class="tool-btn" type="button" aria-pressed="false">
+          <span class="tool-icon" id="icon-voice" aria-hidden="true">🔇</span>
+          <span class="tool-label" id="label-voice">語音 關</span>
+        </button>
+
+        <button id="btn-fullscreen" class="tool-btn tool-btn-accent" type="button" aria-pressed="false">
+          <span class="tool-icon" id="icon-fullscreen" aria-hidden="true">⛶</span>
+          <span class="tool-label" id="label-fullscreen">全螢幕</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主內容區（單頁全螢幕無捲動） -->
+    <main class="main-stage" role="main">
+      <!-- 畫面一：首頁 -->
+      <section id="screen-home" class="screen screen-home is-visible" aria-label="首頁與難度選擇">
+        <div class="home-layout">
+          <div class="home-hero-card paper-card">
+            <div class="hero-art-wrap">
+              <img src="./assets/images/hero-market.jpg" alt="溫馨水彩蔬果竹籃插畫" class="hero-art">
+            </div>
+            <div class="hero-copy">
+              <p class="hero-kicker">每日腦力小體操</p>
+              <h1 class="hero-title">輕鬆算數</h1>
+              <p class="hero-subtitle">慢慢想、輕鬆算，每天動動腦讓思緒更靈活</p>
+              <div class="daily-record-bar" aria-live="polite">
+                <div class="record-chip">
+                  <span class="record-label">今日完成</span>
+                  <strong id="stat-today-rounds" class="record-value">0 回</strong>
+                </div>
+                <div class="record-divider" aria-hidden="true"></div>
+                <div class="record-chip">
+                  <span class="record-label">累計答對</span>
+                  <strong id="stat-total-correct" class="record-value">0 題</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-modes-panel">
+            <div class="modes-heading">
+              <h2>請選擇想練習的難度</h2>
+              <span class="modes-note">每回 10 題 · 不限時間</span>
+            </div>
+
+            <div class="mode-list">
+              <button class="mode-card mode-easy" type="button" data-difficulty="easy">
+                <div class="mode-art">
+                  <img src="./assets/images/item-apple.jpg" alt="" aria-hidden="true">
+                </div>
+                <div class="mode-info">
+                  <div class="mode-title-row">
+                    <span class="mode-name">輕鬆熱身</span>
+                    <span class="mode-tag">看圖數數</span>
+                  </div>
+                  <p class="mode-desc">20 以內加減法，搭配水果插圖一起數一數</p>
+                </div>
+                <span class="mode-go" aria-hidden="true">開始 ›</span>
+              </button>
+
+              <button class="mode-card mode-medium" type="button" data-difficulty="medium">
+                <div class="mode-art">
+                  <img src="./assets/images/item-orange.jpg" alt="" aria-hidden="true">
+                </div>
+                <div class="mode-info">
+                  <div class="mode-title-row">
+                    <span class="mode-name">日常進階</span>
+                    <span class="mode-tag">生活算數</span>
+                  </div>
+                  <p class="mode-desc">50 以內二位數加減與日常買菜算帳</p>
+                </div>
+                <span class="mode-go" aria-hidden="true">開始 ›</span>
+              </button>
+
+              <button class="mode-card mode-hard" type="button" data-difficulty="hard">
+                <div class="mode-art">
+                  <img src="./assets/images/item-teacup.jpg" alt="" aria-hidden="true">
+                </div>
+                <div class="mode-info">
+                  <div class="mode-title-row">
+                    <span class="mode-name">腦力挑戰</span>
+                    <span class="mode-tag">找零與乘法</span>
+                  </div>
+                  <p class="mode-desc">100 以內加減、簡單乘法與買東西找零</p>
+                </div>
+                <span class="mode-go" aria-hidden="true">開始 ›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 畫面二：作答畫面 -->
+      <section id="screen-game" class="screen screen-game" aria-label="算數練習畫面" aria-hidden="true">
+        <div class="game-layout">
+          <!-- 左側（直向為上方）：題目與水彩插畫區 -->
+          <div class="question-card paper-card">
+            <div class="question-header">
+              <span id="question-type-badge" class="question-type-badge">看圖算算看</span>
+              <div class="question-actions-inline">
+                <button id="btn-replay-voice" class="mini-action-btn btn-voice-replay" type="button">
+                  <span aria-hidden="true">🔊</span>
+                  <span>朗讀題目</span>
+                </button>
+                <button id="btn-hint" class="mini-action-btn btn-hint" type="button">
+                  <span aria-hidden="true">💡</span>
+                  <span>小提示</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="question-body">
+              <p id="question-prompt" class="question-prompt">桌上有 3 顆紅蘋果，又放了 2 顆，一共有幾顆？</p>
+
+              <!-- 水彩視覺化區（依題型自動切換圖卡數數或商品情境） -->
+              <div id="question-visual" class="question-visual" aria-hidden="true"></div>
+
+              <!-- 算式展示區 -->
+              <div id="question-equation" class="question-equation" aria-label="算式">3 + 2 = ?</div>
+            </div>
+
+            <!-- 貼心小提示區 -->
+            <div id="hint-box" class="hint-box hidden" role="status" aria-live="polite">
+              <span class="hint-badge">小提示</span>
+              <p id="hint-text" class="hint-text"></p>
+            </div>
+          </div>
+
+          <!-- 右側（直向為下方）：回饋與四大答案區 -->
+          <div class="answer-panel">
+            <div id="feedback-banner" class="feedback-banner is-idle" role="status" aria-live="polite">
+              <span id="feedback-icon" class="feedback-icon" aria-hidden="true">✨</span>
+              <span id="feedback-text" class="feedback-text">請點選一個正確答案</span>
+              <button id="btn-next-now" class="next-now-btn hidden" type="button">下一題 ›</button>
+            </div>
+
+            <div id="options-grid" class="options-grid" role="group" aria-label="答案選項">
+              <!-- 由 JS 動態填入 4 個大按鈕 -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 畫面三：過關鼓勵畫面 -->
+      <section id="screen-summary" class="screen screen-summary" aria-label="練習完成鼓勵畫面" aria-hidden="true">
+        <div class="summary-card paper-card">
+          <div class="summary-visual">
+            <img src="./assets/images/reward-wreath.jpg" alt="水彩花環獎章" class="reward-wreath">
+          </div>
+
+          <div class="summary-content">
+            <p class="summary-kicker">本回練習完成</p>
+            <h2 id="summary-headline" class="summary-headline">太棒了！思緒越來越靈活！</h2>
+            <p id="summary-subtext" class="summary-subtext">您順利完成了這回合的所有算數練習，給自己一個掌聲！</p>
+
+            <div class="summary-stats">
+              <div class="summary-stat-box">
+                <span class="stat-label">本回完成</span>
+                <strong id="summary-completed" class="stat-num">10 題</strong>
+              </div>
+              <div class="summary-stat-box">
+                <span class="stat-label">一次答對</span>
+                <strong id="summary-first-try" class="stat-num">8 題</strong>
+              </div>
+              <div class="summary-stat-box">
+                <span class="stat-label">今日累計</span>
+                <strong id="summary-today-total" class="stat-num">1 回</strong>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <button id="btn-play-again" class="primary-big-btn" type="button">再玩一回</button>
+              <button id="btn-choose-mode" class="secondary-big-btn" type="button">換個難度</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 全螢幕說明小視窗（針對不支援 Fullscreen API 的平板瀏覽器，例如 iPad Safari） -->
+  <div id="fullscreen-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-fs-title">
+    <div class="modal-card paper-card">
+      <h3 id="modal-fs-title" class="modal-title">平板全螢幕小秘訣</h3>
+      <p class="modal-desc">
+        目前使用的瀏覽器不支援直接切換全螢幕。您可以點選瀏覽器上方的「分享」按鈕，選擇<strong>「加入主畫面」</strong>，下次從主畫面打開就能享受完整全螢幕畫面！
+      </p>
+      <button id="btn-close-modal" class="primary-big-btn modal-close-btn" type="button">我知道了</button>
+    </div>
+  </div>
+
+  <script src="./js/storage.js?v=4"></script>
+  <script src="./js/audio.js?v=4"></script>
+  <script src="./js/questions.js?v=4"></script>
+  <script src="./js/app.js?v=4"></script>
+</body>
+</html>
