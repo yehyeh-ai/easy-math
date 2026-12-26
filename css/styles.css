@@ -269,6 +269,18 @@ img {
   color: var(--ink-main);
 }
 
+.tool-btn-hub {
+  text-decoration: none;
+  background: var(--sage-soft);
+  border-color: #9EC6AE;
+  color: var(--sage-dark);
+}
+
+.tool-btn-hub:hover {
+  background: #D8ECDF;
+  border-color: var(--sage);
+}
+
 .tool-btn-accent {
   background: var(--terracotta-soft);
   border-color: #E3AA95;

@@ -36,6 +36,7 @@
 
   function cacheElements() {
     el.body = document.body;
+    el.btnHub = document.getElementById('btn-hub');
     el.btnHome = document.getElementById('btn-home');
     el.brandBadge = document.getElementById('brand-badge');
     el.progressWrap = document.getElementById('game-progress-wrap');
@@ -193,6 +194,7 @@
     });
 
     const onHome = name === 'home';
+    if (el.btnHub) el.btnHub.classList.toggle('hidden', !onHome);
     el.btnHome.classList.toggle('hidden', onHome);
     el.brandBadge.classList.toggle('hidden', !onHome);
     el.progressWrap.classList.toggle('hidden', name !== 'game');
