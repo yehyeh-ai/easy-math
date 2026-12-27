@@ -79,6 +79,8 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
   touch-action: manipulation;
   user-select: none;
 }
@@ -101,6 +103,11 @@ button:focus-visible {
 img {
   display: block;
   max-width: 100%;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .hidden {

@@ -301,6 +301,7 @@
       const img = document.createElement('img');
       img.src = item.img;
       img.alt = item.name;
+      img.draggable = false;
       wrap.appendChild(img);
       grid.appendChild(wrap);
     }
@@ -322,6 +323,7 @@
     img.className = 'scene-item-img';
     img.src = item.img;
     img.alt = item.name;
+    img.draggable = false;
 
     const name = document.createElement('span');
     name.className = 'scene-item-name';
@@ -569,6 +571,15 @@
       if (evt.target === el.fullscreenModal) {
         el.fullscreenModal.classList.add('hidden');
       }
+    });
+
+    // 停用長按／右鍵選單與圖片拖曳，避免平板誤觸下載選單
+    document.addEventListener('contextmenu', function (evt) {
+      evt.preventDefault();
+    });
+
+    document.addEventListener('dragstart', function (evt) {
+      evt.preventDefault();
     });
   }
 
